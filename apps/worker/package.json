@@ -1,0 +1,40 @@
+{
+  "name": "@redoc/worker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "dev": "tsx watch --env-file-if-exists=../../.env src/main.ts",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@redoc/core": "workspace:*",
+    "@redoc/db": "workspace:*",
+    "@redoc/llm": "workspace:*",
+    "@redoc/queue": "workspace:*",
+    "@redoc/storage": "workspace:*",
+    "bullmq": "5.81.6",
+    "pino": "10.4.0"
+  },
+  "devDependencies": {
+    "@redoc/config": "workspace:*",
+    "@types/node": "24.19.4",
+    "eslint": "9.39.5",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  },
+  "files": [
+    "dist"
+  ]
+}

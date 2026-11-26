@@ -1,0 +1,38 @@
+{
+  "name": "@redoc/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./text": {
+      "types": "./dist/text.d.ts",
+      "default": "./dist/text.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "unpdf": "2.2.3",
+    "@redoc/contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "@redoc/config": "workspace:*",
+    "@types/node": "24.19.4",
+    "eslint": "9.39.5",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  },
+  "files": [
+    "dist"
+  ]
+}

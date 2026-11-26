@@ -1,0 +1,32 @@
+{
+  "name": "@redoc/queue",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "bullmq": "5.81.6",
+    "ioredis": "5.11.1"
+  },
+  "devDependencies": {
+    "@redoc/config": "workspace:*",
+    "@types/node": "24.19.4",
+    "eslint": "9.39.5",
+    "typescript": "5.9.3"
+  },
+  "files": [
+    "dist"
+  ]
+}

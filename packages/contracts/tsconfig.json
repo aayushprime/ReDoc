@@ -1,0 +1,5 @@
+{
+  "extends": "@redoc/config/tsconfig.base.json",
+  "compilerOptions": { "rootDir": ".", "noEmit": true },
+  "include": ["src", "test"]
+}

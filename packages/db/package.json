@@ -1,0 +1,45 @@
+{
+  "name": "@redoc/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./migrate": {
+      "types": "./dist/cli/migrate.d.ts",
+      "default": "./dist/cli/migrate.js"
+    }
+  },
+  "files": [
+    "dist",
+    "drizzle"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "generate": "drizzle-kit generate",
+    "migrate": "node --env-file-if-exists=../../.env dist/cli/migrate.js",
+    "seed": "node --env-file-if-exists=../../.env dist/cli/seed.js"
+  },
+  "dependencies": {
+    "@redoc/core": "workspace:*",
+    "@redoc/storage": "workspace:*",
+    "drizzle-orm": "0.45.4",
+    "pg": "8.23.1",
+    "@redoc/contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "@redoc/config": "workspace:*",
+    "@types/node": "24.19.4",
+    "@types/pg": "8.23.1",
+    "drizzle-kit": "0.31.11",
+    "eslint": "9.39.5",
+    "typescript": "5.9.3"
+  }
+}

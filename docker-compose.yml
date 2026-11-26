@@ -1,0 +1,107 @@
+name: redoc
+
+x-app-env: &app-env
+  DATABASE_URL: postgres://redoc:redoc@postgres:5432/redoc
+  REDIS_URL: redis://redis:6379
+  STORAGE_DIR: /data/blobs
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: redoc
+      POSTGRES_PASSWORD: redoc
+      POSTGRES_DB: redoc
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U redoc -d redoc"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    ports:
+      - "${POSTGRES_PORT:-54329}:5432"
+
+  redis:
+    image: redis:7.4-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    ports:
+      - "${REDIS_PORT:-63799}:6379"
+
+  # Runs migrations, then seeds v1 of each fixture (idempotent). Exits when done.
+  migrate:
+    build: { context: ., target: migrate }
+    environment:
+      <<: *app-env
+      FIXTURES_DIR: /fixtures
+    volumes:
+      - ./fixtures:/fixtures:ro
+      - blobs:/data/blobs
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  # Optional: ~150 generated documents for trying pagination, filters and review,
+  # processed through the real pipeline with a mock extractor (no LLM calls).
+  #   docker compose --profile demo run --rm seed-demo
+  seed-demo:
+    profiles: ["demo"]
+    build: { context: ., target: tools }
+    environment:
+      <<: *app-env
+      DEMO_COUNT: ${DEMO_COUNT:-150}
+    volumes:
+      - blobs:/data/blobs
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  api:
+    build: { context: ., target: api }
+    environment:
+      <<: *app-env
+      PORT: "3001"
+      BASIC_AUTH: ${BASIC_AUTH:-}
+    volumes:
+      - blobs:/data/blobs
+    ports:
+      - "${API_PORT:-4001}:3001"
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    restart: unless-stopped
+
+  worker:
+    build: { context: ., target: worker }
+    environment:
+      <<: *app-env
+      # Provider: anthropic | openrouter (default: whichever key is set, Anthropic first)
+      LLM_PROVIDER: ${LLM_PROVIDER:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      LEASE_MS: ${LEASE_MS:-30000}
+    volumes:
+      - blobs:/data/blobs
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    restart: unless-stopped
+    stop_grace_period: 20s
+
+  web:
+    build: { context: ., target: web }
+    environment:
+      BASIC_AUTH: ${BASIC_AUTH:-}
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      api: { condition: service_healthy }
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  blobs:

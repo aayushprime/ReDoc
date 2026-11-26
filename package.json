@@ -1,0 +1,21 @@
+{
+  "name": "redoc",
+  "private": true,
+  "packageManager": "pnpm@10.34.9",
+  "scripts": {
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "test:integration": "turbo run test:integration",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "dev": "turbo run dev",
+    "db:generate": "pnpm --filter @redoc/db generate",
+    "db:migrate": "pnpm --filter @redoc/db migrate",
+    "db:seed": "pnpm --filter @redoc/db seed",
+    "seed:demo": "pnpm --filter @redoc/integration-tests seed:demo"
+  },
+  "devDependencies": {
+    "turbo": "2.11.13",
+    "typescript": "5.9.3"
+  }
+}

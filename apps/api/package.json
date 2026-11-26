@@ -1,0 +1,43 @@
+{
+  "name": "@redoc/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/app.js",
+  "types": "./dist/app.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/app.d.ts",
+      "default": "./dist/app.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "dev": "tsx watch --env-file-if-exists=../../.env src/main.ts",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@fastify/multipart": "10.1.9",
+    "@redoc/contracts": "workspace:*",
+    "@redoc/core": "workspace:*",
+    "@redoc/db": "workspace:*",
+    "@redoc/queue": "workspace:*",
+    "@redoc/storage": "workspace:*",
+    "bullmq": "5.81.6",
+    "fastify": "5.12.8",
+    "zod": "4.6.7",
+    "drizzle-orm": "0.45.4"
+  },
+  "devDependencies": {
+    "@redoc/config": "workspace:*",
+    "@types/node": "24.19.4",
+    "eslint": "9.39.5",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  },
+  "files": [
+    "dist"
+  ]
+}

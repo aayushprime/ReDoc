@@ -1,0 +1,35 @@
+{
+  "name": "@redoc/integration-tests",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test:integration": "vitest run",
+    "seed:demo": "tsx src/seed-demo.ts"
+  },
+  "devDependencies": {
+    "@redoc/api": "workspace:*",
+    "@redoc/config": "workspace:*",
+    "@redoc/contracts": "workspace:*",
+    "@redoc/core": "workspace:*",
+    "@redoc/db": "workspace:*",
+    "@redoc/llm": "workspace:*",
+    "@redoc/queue": "workspace:*",
+    "@redoc/storage": "workspace:*",
+    "@redoc/worker": "workspace:*",
+    "@testcontainers/postgresql": "11.14.0",
+    "@testcontainers/redis": "11.14.0",
+    "@types/node": "24.19.4",
+    "bullmq": "5.81.6",
+    "eslint": "9.39.5",
+    "pino": "10.4.0",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12",
+    "fastify": "5.12.8",
+    "drizzle-orm": "0.45.4",
+    "ioredis": "5.11.1",
+    "tsx": "4.23.15"
+  }
+}
