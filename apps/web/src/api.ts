@@ -21,8 +21,17 @@ export function reviewerName(): string {
   }
 }
 
+// Resolve against location.origin (never contains userinfo). If the page was opened
+// as https://user:pass@host, relative URLs inherit the credentials and fetch() throws.
+// The browser still attaches the cached Basic auth header for same-origin requests.
+function apiUrl(path: string): string {
+  const url = `${BASE}${path}`;
+  if (typeof window === "undefined" || /^https?:\/\//.test(url)) return url;
+  return new URL(url, window.location.origin).toString();
+}
+
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const res = await fetch(`${BASE}${path}`, {
+  const res = await fetch(apiUrl(path), {
     ...init,
     headers: { "x-reviewer": reviewerName(), ...(init.headers ?? {}) },
   });
